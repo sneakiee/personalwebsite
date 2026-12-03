@@ -22,6 +22,8 @@ const friends = [
   { href: 'https://www.ethantran.ca', src: 'https://www.ethantran.ca/button.gif', label: 'Ethan Tran', external: true },
   { href: 'https://www.wcagas.com', src: 'https://www.wcagas.com/assets/buttons/button.gif', label: 'William Cagas', external: true },
   { href: 'https://www.oscarzhao.ca', src: 'https://www.oscarzhao.ca/button.gif', label: 'Oscar Zhao', external: true },
+  { href: 'https://chayanth.me', src: 'https://chayanth.me/button.gif', label: 'Chayanth', external: true },
+  { href: 'https://possiblyselena.vercel.app', src: 'https://possiblyselena.vercel.app/buttons/possiblyselena.gif', label: 'Selena', external: true },
 ]
 
 export default function Layout({ title, children }) {
