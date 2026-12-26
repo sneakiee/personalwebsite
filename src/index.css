@@ -2592,20 +2592,21 @@ body {
 }
 
 .sidebar-friends .friend-row {
-  grid-template-columns: repeat(auto-fit, 88px);
+  grid-template-columns: repeat(auto-fit, 92px);
   justify-content: center;
   justify-items: start;
   gap: 0;
 }
 
 .sidebar-friends .friend-row li {
-  width: 88px;
-  height: 31px;
+  width: 92px;
+  height: 35px;
 }
 
 .sidebar-friends .friend-row a {
-  width: 88px;
-  height: 31px;
+  width: 92px;
+  height: 35px;
+  padding: 2px;
   border: 0;
   background: none;
   box-shadow: none;
