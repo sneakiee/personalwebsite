@@ -6,6 +6,7 @@ import PiscesMark from './PiscesMark'
 import Starfield from './Starfield'
 
 const nav = [
+  { to: '/', label: 'home', index: '00', end: true },
   { to: '/about', label: 'about', index: '01' },
   { to: '/works', label: 'works', index: '02' },
   { to: '/portfolio', label: 'projects', index: '03' },
@@ -43,142 +44,178 @@ export default function Layout({ title, children }) {
         skip to content
       </a>
 
-      <header className="masthead">
-        <div className="masthead-inner shell">
-          <Link to="/" className="brand">
-            <span className="brand-name">
-              mikael gomez<span className="brand-dot">.</span>
+      <div className="site-frame shell">
+        <header className="masthead">
+          <div className="browser-bar" aria-hidden="true">
+            <span className="browser-site">
+              mikael's personal webpage
             </span>
-            <span className="brand-meta">design / code</span>
-          </Link>
-
-          <nav className="nav" aria-label="Primary">
-            {nav.map((item) => (
-              <NavLink key={item.to} to={item.to} className="nav-cell">
-                <span className="nav-index">{item.index}</span>
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="controls">
-            <span className="label coords">43.2557° N / 79.8711° W</span>
-            <LanguageToggle />
-            <ThemeToggle />
+            <span className="browser-buttons">
+              <i />
+              <i />
+              <i />
+            </span>
           </div>
-        </div>
-      </header>
+          <div className="masthead-inner">
+            <Link to="/" className="brand">
+              <span className="brand-name">
+                mikael gomez
+                <span className="brand-star" aria-hidden="true">✶</span>
+              </span>
+            </Link>
 
-      <main id="main" className="shell" tabIndex={-1}>
-        {children}
-        <div className="star-band" aria-hidden="true">
-          <Starfield variant="wide" className="star-band-field" />
-          <Starfield variant="cluster" className="star-band-field star-band-field-c" />
-          <Starfield variant="knot" className="star-band-field star-band-field-b" />
-        </div>
-      </main>
+            <div className="masthead-sky" aria-hidden="true">
+              <Starfield variant="wide" className="masthead-stars" />
+            </div>
 
-      <footer className="footer">
-        <div className="footer-inner shell">
-          <div className="footer-panel">
-            <div className="footer-contact">
-              <span className="tag">contact / signal</span>
-              <a className="footer-mail" href="mailto:gomezm9@mcmaster.ca">
-                gomezm9@mcmaster.ca <span aria-hidden="true">↗</span>
-              </a>
-              <ul className="social-row" aria-label="Social links">
-                {socials.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      className="social-link"
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {link.label} <span aria-hidden="true">↗</span>
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <div className="controls">
+              <span className="label coords">43.2557° N / 79.8711° W</span>
+              <LanguageToggle />
+              <ThemeToggle />
+            </div>
+          </div>
+        </header>
 
-              <div className="footer-friends">
-                <span className="tag">friends</span>
-                <ul className="friend-row" aria-label="Friends' sites">
-                  {friends.map((friend) => {
-                    const badge = (
-                      <>
-                        <img
-                          src={friend.src}
-                          width="88"
-                          height="31"
-                          alt={friend.label}
-                          onError={(event) => {
-                            event.currentTarget.closest('a')?.classList.add('is-missing')
-                          }}
-                        />
-                        {friend.external && (
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        )}
-                      </>
-                    )
+        <main id="main" className="site-main" tabIndex={-1}>
+          <div className="main-sky" aria-hidden="true">
+            <Starfield variant="wide" className="main-sky-field" />
+            <Starfield variant="cluster" className="main-sky-field main-sky-field-c" />
+            <Starfield variant="knot" className="main-sky-field main-sky-field-b" />
+          </div>
+          <div className="portal-grid">
+          <aside className="sidebar sidebar-left" aria-label="Site navigation">
+              <section className="sidebar-widget">
+                <div className="sidebar-title">
+                  <span>site map</span>
+                  <span className="sidebar-title-mark">✣</span>
+                </div>
+                <nav className="sidebar-nav" aria-label="Primary">
+                  {nav.map((item) => (
+                    <NavLink key={item.to} to={item.to} end={item.end}>
+                      <span className="sidebar-nav-index">{item.index}</span>
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </nav>
+              </section>
+            </aside>
 
-                    return (
-                      <li key={friend.src}>
-                        {friend.external ? (
-                          <a
-                            className="friend-badge"
-                            href={friend.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-label={friend.label}
-                          >
-                            {badge}
-                          </a>
-                        ) : (
-                          <Link className="friend-badge" to={friend.href} data-label={friend.label}>
-                            {badge}
-                          </Link>
-                        )}
-                      </li>
-                    )
-                  })}
+            <div className="main-column">{children}</div>
+
+            <aside className="sidebar sidebar-right" aria-label="Links and friends">
+              <section className="sidebar-widget">
+                <div className="sidebar-title">
+                  <span>star links</span>
+                  <span className="sidebar-title-mark">↗</span>
+                </div>
+                <ul className="sidebar-social-list">
+                  {socials.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} target="_blank" rel="noopener noreferrer">
+                        <span>{link.label}</span>
+                        <span aria-hidden="true">↗</span>
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
                 </ul>
-              </div>
-            </div>
+              </section>
 
-            <div className="footer-pisces">
-              <PiscesMark className="footer-pisces-mark" />
-              <span className="label">pisces / 00h 49m / +06°</span>
-              <span className="label">alrescha / circlet / alpherg</span>
-            </div>
+              <section className="sidebar-widget sidebar-friends">
+                <div className="sidebar-title">
+                  <span>friends</span>
+                  <span className="sidebar-title-mark">☆</span>
+                </div>
+                <div className="sidebar-inset">
+                  <ul className="friend-row" aria-label="Friends' sites">
+                    {friends.map((friend) => {
+                      const badge = (
+                        <>
+                          <img
+                            src={friend.src}
+                            width="88"
+                            height="31"
+                            alt={friend.label}
+                            onError={(event) => {
+                              event.currentTarget.closest('a')?.classList.add('is-missing')
+                            }}
+                          />
+                          {friend.external && (
+                            <span className="sr-only"> (opens in a new tab)</span>
+                          )}
+                        </>
+                      )
 
-            <div className="footer-meta">
-              <div>
-                <span className="label">origin</span>
-                <p className="mono">
-                  43.2557° N
-                  <br />
-                  79.8711° W
-                </p>
-              </div>
-              <div>
-                <span className="label">epoch</span>
-                <p className="mono">
-                  rev. 2026.10
-                  <br />
-                  hamilton, ontario
-                </p>
-              </div>
-            </div>
+                      return (
+                        <li key={friend.src}>
+                          {friend.external ? (
+                            <a
+                              className="friend-badge"
+                              href={friend.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-label={friend.label}
+                            >
+                              {badge}
+                            </a>
+                          ) : (
+                            <Link className="friend-badge" to={friend.href} data-label={friend.label}>
+                              {badge}
+                            </Link>
+                          )}
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              </section>
+            </aside>
           </div>
 
-          <div className="footer-base">
-            <span className="label">© {new Date().getFullYear()} mikael gomez</span>
-            <span className="label">design &amp; code</span>
+        </main>
+
+        <footer className="footer">
+          <div className="footer-inner">
+            <div className="footer-panel">
+              <div className="footer-contact">
+                <span className="tag">contact / signal</span>
+                <a className="footer-mail" href="mailto:gomezm9@mcmaster.ca">
+                  gomezm9@mcmaster.ca <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <div className="footer-pisces">
+                <PiscesMark className="footer-pisces-mark" />
+                <span className="label">pisces / 00h 49m / +06°</span>
+                <span className="label">alrescha / circlet / alpherg</span>
+              </div>
+
+              <div className="footer-meta">
+                <div>
+                  <span className="label">origin</span>
+                  <p className="mono">
+                    43.2557° N
+                    <br />
+                    79.8711° W
+                  </p>
+                </div>
+                <div>
+                  <span className="label">epoch</span>
+                  <p className="mono">
+                    rev. 2026.10
+                    <br />
+                    hamilton, ontario
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="footer-base">
+              <span className="label">© {new Date().getFullYear()} mikael gomez</span>
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   )
 }

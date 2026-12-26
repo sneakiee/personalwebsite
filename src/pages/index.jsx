@@ -25,9 +25,7 @@ export default function Home() {
           <div className="hero-main">
             <h1 className="hero-title">
               <span className="line">mikael</span>
-              <span className="line line-2">
-                gomez<span className="accent">.</span>
-              </span>
+              <span className="line line-2">gomez</span>
             </h1>
 
             <div className="hero-info">

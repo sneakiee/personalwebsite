@@ -31,10 +31,8 @@ export default function Portfolio() {
 
         <div className="page-top">
           <div className="page-heading">
-            <h1 className="page-title">
-              projects<span className="accent">.</span>
-            </h1>
-            <p className="page-lede mono">selected builds / external links</p>
+            <h1 className="page-title">projects</h1>
+            <p className="page-lede serif">selected builds / external links</p>
           </div>
 
           <figure className="art-frame page-art">

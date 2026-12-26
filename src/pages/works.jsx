@@ -31,10 +31,8 @@ export default function Works() {
 
         <div className="page-top">
           <div className="page-heading">
-            <h1 className="page-title">
-              experience<span className="accent">.</span>
-            </h1>
-            <p className="page-lede mono">selected roles / 2019 — 2025</p>
+            <h1 className="page-title">experience</h1>
+            <p className="page-lede serif">selected roles / 2019 — 2025</p>
           </div>
 
           <figure className="art-frame page-art">

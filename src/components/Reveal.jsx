@@ -8,23 +8,15 @@ export default function Reveal({ children, className = '', delay = 0, as = 'div'
     const el = ref.current
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    if (reduced || !('IntersectionObserver' in window)) {
+    if (reduced) {
       el.classList.add('is-in')
       return
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('is-in')
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px' },
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
+    const frame = window.requestAnimationFrame(() => {
+      el.classList.add('is-in')
+    })
+    return () => window.cancelAnimationFrame(frame)
   }, [])
 
   return (

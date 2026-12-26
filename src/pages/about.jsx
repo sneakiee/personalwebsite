@@ -17,9 +17,7 @@ export default function About() {
 
         <div className="page-top">
           <div className="page-heading">
-            <h1 className="page-title">
-              about<span className="accent">.</span>
-            </h1>
+            <h1 className="page-title">about</h1>
             <p className="page-lede serif" lang={language}>
               {t('aboutBio1')}
             </p>
